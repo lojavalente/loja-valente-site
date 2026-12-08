@@ -1,17 +1,244 @@
-<!doctype html><nhtml lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loja Valente</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172033}header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;gap:12px;flex-wrap:wrap}.logo{font-size:25px;font-weight:bold;color:#1456c0}.hero{padding:55px 6%;background:#eef5ff}h1{font-size:clamp(32px,5vw,50px);color:#10284d;margin:0 0 12px}.hero p{max-width:650px;line-height:1.6}.btn,.offer{display:inline-block;background:#1456c0;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold}main{max-width:1100px;margin:auto;padding:30px 20px}.tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}input,select{padding:12px;border:1px solid #ccd7e6;border-radius:8px;font-size:15px}input{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{border:1px solid #e1e8f0;border-radius:12px;padding:18px}.pic{height:110px;background:#eef5ff;border-radius:9px;display:grid;place-items:center;font-size:40px;color:#1456c0}.tag{color:#1456c0;font-size:12px;font-weight:bold}.card p{color:#596579;line-height:1.5}.offer{display:block;text-align:center;margin-top:12px}.notice{margin:24px 0;padding:14px;background:#fff8e6;border:1px solid #f0dfb4;border-radius:9px;font-size:14px;line-height:1.5}footer{background:#10284d;color:white;padding:25px 6%;line-height:1.8}
-.logo-img{ width:70px; height:70px; object-fit:contain; display:block; }</style></head><body><header><a class="logo" href="#"><img src="1796659066190.jpg" alt="Loja Valente" class="logo-img"></a><nav><a href="#produtos">Produtos</a>　<a href="#categorias">Categorias</a>　<a href="#contacto">Contacto</a></nav><select id="lang"><option value="pt">Português</option><option value="en">English</option></select></header>
-<section class="hero"><h1 data-pt="Descubra boas ofertas, em qualquer lugar." data-en="Discover great offers, wherever you are.">Descubra boas ofertas, em qualquer lugar.</h1><p data-pt="Explore produtos de várias categorias e visite a loja do vendedor para concluir a sua compra com segurança." data-en="Explore products across categories and visit the seller's store to complete your purchase securely.">Explore produtos de várias categorias e visite a loja do vendedor para concluir a sua compra com segurança.</p><a class="btn" href="#produtos" data-pt="Explorar produtos" data-en="Explore products">Explorar produtos</a></section>
-<main id="produtos"><h2 data-pt="Produtos em destaque" data-en="Featured products">Produtos em destaque</h2><div class="tools"><input id="q" placeholder="Pesquisar produtos..."><select id="cat"><option value="all">Todas as categorias</option><option>Eletrónicos</option><option>Moda</option><option>Casa</option><option>Beleza</option><option>Desporto</option></select></div><div class="grid" id="grid">
-<div class="card" data-cat="Eletrónicos"><div class="pic">⌁</div><span class="tag">ELETRÓNICOS</span><h3>Smartphones e Telemóveis</h3><p>Encontre smartphones modernos para comunicação, trabalho e entretenimento.</p><a class="offer" href="#">Ver oferta</a></div>
-<div class="card" data-cat="Moda"><div class="pic">◇</div><span class="tag">MODA</span><h3>Moda e acessórios</h3><p>Ideias de estilo para diferentes ocasiões.</p><a class="offer" href="#">Ver oferta</a></div>
-<div class="card" data-cat="Casa"><div class="pic">⌂</div><span class="tag">CASA</span><h3>Utilidades para casa</h3><p>Produtos práticos para o conforto da sua casa.</p><a class="offer" href="#">Ver oferta</a></div>
-<div class="card" data-cat="Beleza"><div class="pic">✧</div><span class="tag">BELEZA</span><h3>Beleza e cuidados pessoais</h3><p>Opções para a sua rotina de cuidados.</p><a class="offer" href="#">Ver oferta</a></div>
-<div class="card" data-cat="Desporto"><div class="pic">◎</div><span class="tag">DESPORTO</span><h3>Desporto e lazer</h3><p>Equipamentos e acessórios para manter-se ativo.</p><a class="offer" href="#">Ver oferta</a></div></div>
-<div class="notice">Nota: estes produtos são exemplos. Antes de divulgar o site, substitua cada link “#” pelo seu link de afiliado aprovado. A compra é concluída no site do vendedor; a Loja Valente não recebe pagamentos dos clientes.</div><section id="categorias"><h2>Categorias</h2><p>Eletrónicos · Moda · Casa · Beleza · Desporto</p></section></main>
-<footer id="contacto"><b>Loja Valente</b>e-mail valenteaugusto2425@gmail.com<br><br>© 2026 Loja Valente</footer>
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja Valente</title>
+<meta name="description" content="Loja Valente — produtos, acessórios e oportunidades.">
+<style>
+:root{--b:#123d73;--b2:#1768b5;--o:#f39a28;--ink:#172538;--muted:#66758a;--line:#dce5ef}
+*{box-sizing:border-box}
+body{margin:0;font:16px Arial,sans-serif;color:var(--ink);background:#f7f9fc;line-height:1.5}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px #102b4d12}
+.top{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--b);font-size:21px;font-weight:bold}
+.brand img{width:50px;height:50px;object-fit:contain}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav a{font-size:14px;color:var(--ink);text-decoration:none;font-weight:bold}
+button,.btn{border:0;border-radius:9px;background:var(--b2);color:white;padding:11px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.light{background:#e8f1fb;color:var(--b)}
+.orange{background:var(--o);color:#172538}
+.hero{background:linear-gradient(120deg,#103765,#1768b5);color:white;padding:55px 18px}
+.hero-in{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 14px}
+.hero p{color:#e1edfa}
+.hero-art{font-size:70px;text-align:center;background:#ffffff18;border:1px solid #ffffff35;border-radius:22px;padding:25px}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+.section{margin:34px 0}
+.section h2{color:var(--b)}
+.muted{color:var(--muted)}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card,.info{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.visual{height:130px;background:linear-gradient(135deg,#eaf3fc,#d9e9f8);display:grid;place-items:center;font-size:52px}
+.cardbody{padding:13px}
+.tag{font-size:11px;color:var(--b2);font-weight:bold;text-transform:uppercase}
+.card h3{font-size:17px;margin:5px 0}
+.card p{font-size:13px;color:var(--muted);min-height:38px}
+.price{font-weight:bold;color:var(--b);margin:8px 0}
+.info{padding:20px}
+.cats{display:flex;gap:9px;flex-wrap:wrap}
+.cat{padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--b);font-weight:bold;text-decoration:none}
+footer{background:#102f54;color:#eaf2fb;padding:30px 18px;margin-top:45px}
+footer .foot{max-width:1150px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+footer a{color:white}
+#admin{display:none;border:2px solid #b9d2ec;border-radius:14px;background:white;padding:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.notice{background:#fff8e9;border-left:4px solid var(--o);padding:12px;font-size:13px}
+.chatlaunch{position:fixed;right:17px;bottom:17px;border-radius:50%;width:58px;height:58px;font-size:24px;z-index:8}
+.chatbox{display:none;position:fixed;right:17px;bottom:85px;width:min(330px,calc(100vw - 34px));background:white;border:1px solid var(--line);border-radius:14px;z-index:8;box-shadow:0 8px 30px #0002;overflow:hidden}
+.chathead{background:var(--b);color:white;padding:12px}
+.chatbody{padding:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero-in{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:560px){.controls,.formgrid{grid-template-columns:1fr}.grid{gap:9px}.visual{height:100px}.cardbody{padding:10px}.card h3{font-size:14px}nav{gap:9px}nav a{font-size:12px}footer .foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<a class="brand" href="#">
+<img src="1796659066190.jpg" alt="Loja Valente" onerror="this.style.display='none'">
+<span>LOJA VALENTE</span>
+</a>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#produtos">Produtos</a>
+<a href="#categorias">Categorias</a>
+<a href="#sobre">Sobre nós</a>
+<a href="#contacto">Contacto</a>
+</nav>
+<div><button class="light" id="lang">EN</button> <button onclick="toggleAdmin()">Admin</button></div>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-in">
+<div>
+<p style="color:#ffd18e;font-weight:bold">A SUA LOJA ONLINE</p>
+<h1 data-pt="Descubra boas ofertas, em qualquer lugar." data-en="Discover great offers, wherever you are.">Descubra boas ofertas, em qualquer lugar.</h1>
+<p data-pt="Explore produtos, acessórios e oportunidades seleccionadas. Encontre o que procura de forma simples e rápida." data-en="Explore selected products, accessories and opportunities. Find what you need simply and quickly.">Explore produtos, acessórios e oportunidades seleccionadas. Encontre o que procura de forma simples e rápida.</p>
+<a class="btn orange" href="#produtos" data-pt="Explorar produtos" data-en="Explore products">Explorar produtos</a>
+</div>
+<div class="hero-art">🛍️ 📱</div>
+</div>
+</section>
+
+<main>
+<section class="section" id="produtos">
+<h2 data-pt="Produtos em destaque" data-en="Featured products">Produtos em destaque</h2>
+<p class="muted">Pesquisa por nome, categoria e preço.</p>
+<div class="controls">
+<input id="search" placeholder="Pesquisar produto...">
+<select id="cat">
+<option value="">Todas as categorias</option>
+<option>Electrónica</option>
+<option>Moda</option>
+<option>Casa</option>
+<option>Beleza</option>
+<option>Desporto</option>
+<option>Acessórios automóveis</option>
+</select>
+<select id="price">
+<option value="">Qualquer preço</option>
+<option value="25">Até 25 USD</option>
+<option value="100">25 a 100 USD</option>
+<option value="500">100 a 500 USD</option>
+<option value="500+">Mais de 500 USD</option>
+</select>
+</div>
+<div class="grid" id="products"></div>
+</section>
+
+<section class="section" id="categorias">
+<h2>Categorias</h2>
+<div class="cats">
+<a class="cat" href="#produtos" onclick="pick('Electrónica')">📱 Electrónica</a>
+<a class="cat" href="#produtos" onclick="pick('Moda')">👕 Moda</a>
+<a class="cat" href="#produtos" onclick="pick('Casa')">🏠 Casa</a>
+<a class="cat" href="#produtos" onclick="pick('Beleza')">✨ Beleza</a>
+<a class="cat" href="#produtos" onclick="pick('Desporto')">⚽ Desporto</a>
+<a class="cat" href="#produtos" onclick="pick('Acessórios automóveis')">🚘 Acessórios automóveis</a>
+<a class="cat" href="#carros">🚗 Automóveis</a>
+</div>
+</section>
+
+<section class="section" id="carros">
+<h2>Automóveis e anúncios</h2>
+<div class="info">
+<p>Espaço para anúncios de Volkswagen e outras marcas. Para anunciar uma viatura, envia marca, modelo, ano, preço, fotografias e localização pelo WhatsApp.</p>
+<a class="btn" href="https://wa.me/929436386?text=Quero%20anunciar%20um%20autom%C3%B3vel%20na%20Loja%20Valente">Anunciar automóvel</a>
+</div>
+</section>
+
+<section class="section" id="sobre">
+<h2>Sobre a Loja Valente</h2>
+<div class="info">
+<p>A Loja Valente reúne produtos, acessórios e oportunidades num só lugar. Alguns produtos poderão ser apresentados através de ligações de afiliado. Quando compras através dessas ligações, a loja poderá receber uma comissão, sem custo adicional para ti.</p>
+<p class="muted">Aviso: preços, disponibilidade, entrega e condições finais são definidos pelo vendedor ou plataforma de origem.</p>
+</div>
+</section>
+
+<section class="section" id="contacto">
+<h2>Contacto</h2>
+<div class="info">
+<p>📧 <a href="mailto:valenteaugusto2425@gmail.com">valenteaugusto2425@gmail.com</a></p>
+<p>🛒 Compras: <a href="https://wa.me/929436386">+244 929 436 386</a></p>
+<p>💬 Apoio e dúvidas: <a href="https://wa.me/952934818">+244 952 934 818</a></p>
+</div>
+</section>
+
+<section class="section" id="privacidade">
+<h2>Privacidade</h2>
+<div class="info">
+<p>Este site não solicita nem guarda dados de cartões, CVV, palavras-passe ou credenciais financeiras. Ao abrir serviços externos, aplicam-se também as políticas desses serviços.</p>
+</div>
+</section>
+
+<section id="admin">
+<h2>Administração da Loja Valente</h2>
+<p class="notice">Demonstração local: os produtos adicionados ficam guardados apenas neste navegador e não são publicados automaticamente para todos os visitantes. Não introduzas dados bancários, palavras-passe ou dados privados da RedotPay aqui.</p>
+<h3>Adicionar produto</h3>
+<div class="formgrid">
+<input id="pname" placeholder="Nome do produto">
+<select id="pcat">
+<option>Electrónica</option><option>Moda</option><option>Casa</option><option>Beleza</option><option>Desporto</option><option>Acessórios automóveis</option>
+</select>
+<input id="pprice" type="number" min="0" placeholder="Preço em USD (opcional)">
+<input id="pemoji" placeholder="Ícone, por exemplo 📱">
+<input id="plink" placeholder="Ligação de afiliado">
+<input id="pdesc" placeholder="Descrição">
+</div>
+<p><button onclick="addProduct()">Adicionar produto</button></p>
+<h3>Recebimento de comissões</h3>
+<p>Preferência: RedotPay · USD. Configura os dados de pagamento directamente na plataforma de afiliados que te pagar. A aceitação da RedotPay depende das opções dessa plataforma.</p>
+<p>Contactos: compras 929436386 · apoio 952934818 · valenteaugusto2425@gmail.com</p>
+</section>
+</main>
+
+<footer>
+<div class="foot">
+<div><h3>LOJA VALENTE</h3><p>Boas ofertas e oportunidades num só lugar.</p></div>
+<div><h4>Informação</h4><p><a href="#privacidade">Privacidade</a></p><p><a href="#sobre">Aviso de afiliados</a></p></div>
+<div><h4>Contacto</h4><p><a href="mailto:valenteaugusto2425@gmail.com">Email</a></p><p><a href="https://wa.me/929436386">WhatsApp</a></p></div>
+</div>
+</footer>
+
+<button class="chatlaunch" onclick="toggleChat()">💬</button>
+<div class="chatbox" id="chatbox">
+<div class="chathead">Apoio Loja Valente <button style="float:right;background:transparent;padding:0" onclick="toggleChat()">✕</button></div>
+<div class="chatbody">
+<p>Olá! Escreve a tua dúvida. Vamos abrir o WhatsApp para continuares a conversa.</p>
+<textarea id="message" rows="3" placeholder="A tua mensagem..."></textarea>
+<p><button style="width:100%" onclick="sendChat()">Enviar pelo WhatsApp</button></p>
+</div>
+</div>
+
 <script>
-document.getElementById('lang').onchange=e=>{let l=e.target.value;document.documentElement.lang=l;document.querySelectorAll('[data-'+l+']').forEach(x=>x.textContent=x.getAttribute('data-'+l));document.getElementById('q').placeholder=l==='pt'?'Pesquisar produtos...':'Search products...';document.getElementById('cat').options[0].text=l==='pt'?'Todas as categorias':'All categories'};
-function filt(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;document.querySelectorAll('.card').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)&&(c==='all'||x.dataset.cat===c)?'':'none')}
-document.getElementById('q').oninput=filt;document.getElementById('cat').onchange=filt;
-</script></body></html>
+const starter=[
+["Smartphones","Electrónica","📱","Telemóveis e acessórios. Adiciona uma ligação de afiliado."],
+["Auscultadores","Electrónica","🎧","Som e conforto para o dia a dia."],
+["Relógios inteligentes","Electrónica","⌚","Tecnologia para acompanhar a tua rotina."],
+["Acessórios para automóveis","Acessórios automóveis","🚘","Acessórios e equipamentos para viaturas."],
+["Moda e vestuário","Moda","👕","Peças e acessórios de moda."],
+["Artigos para casa","Casa","🏠","Soluções úteis para a tua casa."],
+["Produtos de beleza","Beleza","✨","Cuidados pessoais e beleza."],
+["Artigos de desporto","Desporto","⚽","Equipamentos e acessórios desportivos."]
+].map(x=>({name:x[0],cat:x[1],emoji:x[2],desc:x[3],price:"",link:""}));
+
+let items=JSON.parse(localStorage.getItem("lv_items")||"null")||starter;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function draw(){
+let q=search.value.toLowerCase(),c=cat.value,f=price.value;
+let a=items.filter(x=>(x.name+" "+x.desc).toLowerCase().includes(q)&&(!c||x.cat===c)&&(!f||!x.price||(f==="25"?+x.price<=25:f==="100"?+x.price>25&&+x.price<=100:f==="500"?+x.price>100&&+x.price<=500:+x.price>500)));
+products.innerHTML=a.map(x=>`<article class="card"><div class="visual">${esc(x.emoji||"🛍️")}</div><div class="cardbody"><span class="tag">${esc(x.cat)}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><div class="price">${x.price?Number(x.price).toFixed(2)+" USD":"Preço a consultar"}</div>${x.link?`<a class="btn" href="${valid(x.link)}" target="_blank" rel="noopener">Ver oferta</a>`:`<a class="btn light" href="https://wa.me/929436386?text=${encodeURIComponent("Tenho interesse em "+x.name)}">Consultar</a>`}</div></article>`).join("")||"<p>Não foram encontrados produtos.</p>";
+}
+function valid(u){try{let z=new URL(u);return ["http:","https:"].includes(z.protocol)?esc(u):"#"}catch(e){return "#"}}
+function pick(v){cat.value=v;draw()}
+function toggleAdmin(){admin.style.display=admin.style.display==="block"?"none":"block";if(admin.style.display==="block")admin.scrollIntoView({behavior:"smooth"})}
+function addProduct(){
+if(!pname.value.trim()){alert("Escreve o nome do produto.");return}
+items.unshift({name:pname.value.trim(),cat:pcat.value,price:pprice.value,emoji:pemoji.value||"🛍️",link:plink.value,desc:pdesc.value});
+localStorage.setItem("lv_items",JSON.stringify(items));
+["pname","pprice","pemoji","plink","pdesc"].forEach(id=>document.getElementById(id).value="");
+draw();alert("Produto guardado neste navegador.");
+}
+function toggleChat(){chatbox.style.display=chatbox.style.display==="block"?"none":"block"}
+function sendChat(){
+if(!message.value.trim()){alert("Escreve a tua mensagem.");return}
+location.href="https://wa.me/952934818?text="+encodeURIComponent("Olá, Loja Valente. "+message.value.trim());
+}
+search.addEventListener("input",draw);
+cat.addEventListener("change",draw);
+price.addEventListener("change",draw);
+let en=false;
+lang.onclick=()=>{
+en=!en;document.documentElement.lang=en?"en":"pt";lang.textContent=en?"PT":"EN";
+document.querySelectorAll("[data-pt]").forEach(e=>e.textContent=en?e.dataset.en:e.dataset.pt);
+search.placeholder=en?"Search products...":"Pesquisar produto...";
+};
+draw();
+</script>
+</body>
+</html>
