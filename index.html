@@ -151,6 +151,12 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
       <a class="category" href="#produtos" data-category-link="home"><span class="emoji">🏠</span><b data-pt="Casa" data-en="Home">Casa</b></a>
       <a class="category" href="#produtos" data-category-link="beauty"><span class="emoji">✨</span><b data-pt="Beleza" data-en="Beauty">Beleza</b></a>
       <a class="category" href="#produtos" data-category-link="sport"><span class="emoji">⚽</span><b data-pt="Desporto" data-en="Sports">Desporto</b></a>
+      <a class="category" href="#produtos" data-category-link="auto"><span class="emoji">🚗</span><b data-pt="Automóveis e acessórios" data-en="Automotive">Automóveis e acessórios</b></a>
+      <a class="category" href="#produtos" data-category-link="baby"><span class="emoji">🧸</span><b data-pt="Bebés e crianças" data-en="Baby & Kids">Bebés e crianças</b></a>
+      <a class="category" href="#produtos" data-category-link="tools"><span class="emoji">🛠️</span><b data-pt="Ferramentas e construção" data-en="Tools & DIY">Ferramentas e construção</b></a>
+      <a class="category" href="#produtos" data-category-link="travel"><span class="emoji">🧳</span><b data-pt="Viagem e acessórios" data-en="Travel">Viagem e acessórios</b></a>
+      <a class="category" href="#produtos" data-category-link="pets"><span class="emoji">🐾</span><b data-pt="Animais de estimação" data-en="Pet supplies">Animais de estimação</b></a>
+      <a class="category" href="#produtos" data-category-link="other"><span class="emoji">🎁</span><b data-pt="Outros produtos" data-en="Other products">Outros produtos</b></a>
     </div>
   </section>
 
@@ -163,6 +169,12 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
       <button class="chip" data-filter="home" data-pt="Casa" data-en="Home">Casa</button>
       <button class="chip" data-filter="beauty" data-pt="Beleza" data-en="Beauty">Beleza</button>
       <button class="chip" data-filter="sport" data-pt="Desporto" data-en="Sports">Desporto</button>
+      <button class="chip" data-filter="auto" data-pt="Automóveis" data-en="Automotive">Automóveis</button>
+      <button class="chip" data-filter="baby" data-pt="Bebés e crianças" data-en="Baby & Kids">Bebés e crianças</button>
+      <button class="chip" data-filter="tools" data-pt="Ferramentas" data-en="Tools">Ferramentas</button>
+      <button class="chip" data-filter="travel" data-pt="Viagem" data-en="Travel">Viagem</button>
+      <button class="chip" data-filter="pets" data-pt="Animais" data-en="Pets">Animais</button>
+      <button class="chip" data-filter="other" data-pt="Outros" data-en="Other">Outros</button>
       <select class="sort" id="sort"><option value="default" data-pt="Ordenar: recomendado" data-en="Sort: recommended">Ordenar: recomendado</option><option value="az" data-pt="Nome: A–Z" data-en="Name: A–Z">Nome: A–Z</option></select>
     </div>
     <div class="product-grid" id="productGrid">
@@ -193,6 +205,30 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
       <article class="product" data-cat="home" data-name="Iluminação decoração casa lamp">
         <div class="product-visual">💡</div>
         <div class="product-info"><span class="product-category" data-pt="Casa" data-en="Home">Casa</span><h3 data-pt="Iluminação e decoração" data-en="Lighting and decor">Iluminação e decoração</h3><p data-pt="Detalhes para dar mais vida aos seus espaços." data-en="Details to bring more life to your spaces.">Detalhes para dar mais vida aos seus espaços.</p><div class="product-bottom"><span class="price-note" data-pt="Ver preço na loja" data-en="See seller price">Ver preço na loja</span><button class="offer-btn" data-product="Iluminação e decoração" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="auto" data-name="Acessórios para automóveis car accessories">
+        <div class="product-visual">🚘</div>
+        <div class="product-info"><span class="product-category" data-pt="Automóveis e acessórios" data-en="Automotive">Automóveis e acessórios</span><h3 data-pt="Acessórios para automóveis" data-en="Car accessories">Acessórios para automóveis</h3><p data-pt="Organizadores, suportes, iluminação e acessórios para o seu carro." data-en="Organizers, mounts, lighting and accessories for your car.">Organizadores, suportes, iluminação e acessórios para o seu carro.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Acessórios para automóveis" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="baby" data-name="Produtos bebés crianças brinquedos baby kids">
+        <div class="product-visual">🧸</div>
+        <div class="product-info"><span class="product-category" data-pt="Bebés e crianças" data-en="Baby & Kids">Bebés e crianças</span><h3 data-pt="Acessórios para bebés" data-en="Baby accessories">Acessórios para bebés</h3><p data-pt="Artigos úteis para o dia a dia dos bebés e das crianças." data-en="Useful everyday items for babies and children.">Artigos úteis para o dia a dia dos bebés e das crianças.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Acessórios para bebés" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="tools" data-name="Ferramentas construção oficina tools">
+        <div class="product-visual">🛠️</div>
+        <div class="product-info"><span class="product-category" data-pt="Ferramentas e construção" data-en="Tools & DIY">Ferramentas e construção</span><h3 data-pt="Ferramentas e acessórios" data-en="Tools and accessories">Ferramentas e acessórios</h3><p data-pt="Ferramentas práticas para reparações, oficina e projetos." data-en="Practical tools for repairs, workshops and projects.">Ferramentas práticas para reparações, oficina e projetos.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Ferramentas e acessórios" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="travel" data-name="Viagem malas mochilas travel luggage">
+        <div class="product-visual">🧳</div>
+        <div class="product-info"><span class="product-category" data-pt="Viagem e acessórios" data-en="Travel">Viagem e acessórios</span><h3 data-pt="Malas e acessórios de viagem" data-en="Luggage and travel accessories">Malas e acessórios de viagem</h3><p data-pt="Malas, organizadores e acessórios para viajar." data-en="Luggage, organizers and accessories for travelling.">Malas, organizadores e acessórios para viajar.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Malas e acessórios de viagem" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="pets" data-name="Animais estimação cães gatos pet supplies">
+        <div class="product-visual">🐾</div>
+        <div class="product-info"><span class="product-category" data-pt="Animais de estimação" data-en="Pet supplies">Animais de estimação</span><h3 data-pt="Acessórios para animais" data-en="Pet accessories">Acessórios para animais</h3><p data-pt="Brinquedos, camas e acessórios para cães e gatos." data-en="Toys, beds and accessories for dogs and cats.">Brinquedos, camas e acessórios para cães e gatos.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Acessórios para animais" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
+      </article>
+      <article class="product" data-cat="other" data-name="Outros produtos presentes acessórios gifts">
+        <div class="product-visual">🎁</div>
+        <div class="product-info"><span class="product-category" data-pt="Outros produtos" data-en="Other products">Outros produtos</span><h3 data-pt="Novidades e acessórios" data-en="New finds and accessories">Novidades e acessórios</h3><p data-pt="Produtos variados que não pertencem às outras categorias." data-en="Useful finds that do not fit the other categories.">Produtos variados que não pertencem às outras categorias.</p><div class="product-bottom"><span class="price-note" data-pt="Preço em USD na loja" data-en="USD price at seller">Preço em USD na loja</span><button class="offer-btn" data-product="Novidades e acessórios" onclick="openOffer(this)" data-pt="Ver oferta ↗" data-en="View offer ↗">Ver oferta ↗</button></div></div>
       </article>
       <article class="product" data-cat="fashion" data-name="Mochila acessórios mala backpack">
         <div class="product-visual">🎒</div>
