@@ -410,13 +410,16 @@ function openOffer(button){
   return categoryMap[key]||"other";
  }
  function showEmpty(message){
-  grid.innerHTML="";
-  empty.textContent=message;
-  empty.style.display="block";
+  // Preservar o catálogo principal; só mostrar aviso vazio se não houver cartões.
+  if(!grid.querySelector(".product")){
+   empty.textContent=message;
+   empty.style.display="block";
+  }else{
+   empty.style.display="none";
+  }
  }
- // Remover sempre os cartões demonstrativos. Só mostrar produtos reais guardados no painel.
- grid.innerHTML="";
- empty.style.display="none";
+ // Manter os produtos e secções principais já existentes; acrescentar os publicados no painel.
+ empty.style.display=grid.querySelector(".product")?"none":"block";
  try{
   const db=window.supabase.createClient("https://tiogxqxggjkzpyngngar.supabase.co","sb_publishable_QkAKpm8RyTqMh83sQtxo2Q_z2k1Jvfp");
   const {data:products,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
