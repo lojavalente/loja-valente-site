@@ -276,10 +276,8 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
 <footer class="footer" id="contacto"><div class="footer-inner">
   <div><h3>LOJA GRANDE VALENTE</h3><p data-pt="Boas escolhas. Boas ofertas. Num só lugar. Descubra produtos de lojas parceiras." data-en="Smart choices. Great offers. All in one place. Discover products from partner stores.">Boas escolhas. Boas ofertas. Num só lugar. Descubra produtos de lojas parceiras.</p></div>
   <div><h3 data-pt="Navegação" data-en="Navigation">Navegação</h3><p><a href="#produtos" data-pt="Produtos" data-en="Products">Produtos</a><br><a href="#categorias" data-pt="Categorias" data-en="Categories">Categorias</a><br><a href="#como" data-pt="Como funciona" data-en="How it works">Como funciona</a></p></div>
-  <div><h3 data-pt="Fale connosco" data-en="Contact us">Fale connosco</h3><p>WhatsApp: <a href="https://wa.me/244929436386" target="_blank" rel="noopener">+244 929 436 386</a><br>Email: valenteaugusto2425@gmail.com</p></div>
+  <div><h3 data-pt="Fale connosco" data-en="Contact us">Fale connosco</h3><p>Email: valenteaugusto2425@gmail.com</p></div>
 </div><div class="copyright">© 2026 Loja Grande Valente. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></div></footer>
-<a class="whatsapp" href="https://wa.me/244929436386?text=Ol%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Loja%20Grande%20Valente." target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
-
 <script>
 const language=document.getElementById('language');
 let currentLanguage='pt',activeCategory='all';
@@ -354,11 +352,37 @@ function openOffer(button){
   const product=button.dataset.product;
   const url=affiliateLinks[product];
   if(url){window.open(url,'_blank','noopener');return}
-  const message=currentLanguage==='pt'
-    ?'Olá! Tenho interesse no produto "'+product+'". Podem enviar-me o link e mais informações?'
-    :'Hello! I am interested in "'+product+'". Can you send me the link and more information?';
-  window.open('https://wa.me/244929436386?text='+encodeURIComponent(message),'_blank','noopener');
+  alert(currentLanguage==='pt'?'Esta oferta ainda não tem um link de afiliado configurado.':'This offer does not have an affiliate link configured yet.');
 }
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function(){
+ const db=window.supabase.createClient("https://tiogxqxggjkzpyngngar.supabase.co","sb_publishable_QkAKpm8RyTqMh83sQtxo2Q_z2k1Jvfp");
+ const grid=document.getElementById("productGrid");
+ const {data:products,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
+ if(error){console.error(error.message);return}
+ if(products&&products.length){
+  grid.innerHTML="";
+  products.forEach(p=>{
+   const card=document.createElement("article");card.className="product";card.dataset.cat=p.category||"other";card.dataset.name=(p.name||"").toLowerCase();
+   const visual=document.createElement("div");visual.className="product-visual";
+   if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.name||"Produto";img.loading="lazy";img.style.cssText="width:100%;height:100%;object-fit:contain;padding:10px";visual.appendChild(img)}else visual.textContent="🛍️";
+   const info=document.createElement("div");info.className="product-info";
+   const cat=document.createElement("span");cat.className="product-category";cat.textContent=p.category||"Produto";
+   const title=document.createElement("h3");title.textContent=p.name||"Produto";
+   const desc=document.createElement("p");desc.textContent=p.description||"";
+   const bottom=document.createElement("div");bottom.className="product-bottom";
+   const price=document.createElement("span");price.className="price-note";price.textContent=p.price!=null?"$"+p.price:"Ver preço na loja";
+   const btn=document.createElement("a");btn.className="offer-btn";btn.textContent="Ver oferta ↗";btn.href=p.affiliate_url||"#";btn.target="_blank";btn.rel="noopener noreferrer";
+   bottom.append(price,btn);info.append(cat,title,desc,bottom);card.append(visual,info);grid.appendChild(card);
+  });
+ }
+ const {data:s}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
+ if(s){const p=document.querySelector(".footer-inner>div:last-child p");if(p){p.textContent="";if(s.contact_email){const a=document.createElement("a");a.href="mailto:"+s.contact_email;a.textContent=s.contact_email;p.append("Email: ",a)}[["Instagram",s.instagram],["Facebook",s.facebook],["TikTok",s.tiktok]].forEach(([n,u])=>{if(u){p.append(document.createElement("br"));const a=document.createElement("a");a.href=u;a.textContent=n;a.target="_blank";a.rel="noopener";p.append(a)}})}}
+})();
+</script>
+
 </body>
 </html>
