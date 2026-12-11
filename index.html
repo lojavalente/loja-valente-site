@@ -467,6 +467,8 @@ function openOffer(button){
   const {data:s,error:settingsError}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
   if(settingsError) console.warn("Contactos não carregados:",settingsError.message);
   if(s){
+   if(s.logo_url){document.querySelectorAll(".brand-logo,.hero-main-logo").forEach(img=>{img.src=s.logo_url})}
+   if(s.background_url){const hero=document.querySelector(".hero");if(hero){hero.style.backgroundImage="linear-gradient(90deg,rgba(7,35,75,.82),rgba(13,83,157,.62)),url("+JSON.stringify(s.background_url)+")";hero.style.backgroundSize="cover";hero.style.backgroundPosition="center"}}
    const footer=document.querySelector(".footer-inner>div:last-child p");
    if(footer){
     footer.textContent="";
