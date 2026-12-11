@@ -108,6 +108,36 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
  .footer-inner{grid-template-columns:1fr;gap:12px}.footer{padding:30px 18px}
 }
 @media(max-width:370px){.product-grid{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Responsive correction for narrow Android screens and desktop-mode browsers */
+@media screen and (max-width: 1000px) {
+  html, body { width:100% !important; max-width:100% !important; overflow-x:hidden !important; }
+  .announcement, .header, main, .footer { width:100% !important; max-width:100% !important; }
+  .header-inner { flex-wrap:wrap !important; gap:10px !important; padding:10px 12px !important; }
+  .brand { font-size:17px !important; }
+  .brand-mark { width:34px !important; height:34px !important; }
+  .search { order:3 !important; flex:1 1 100% !important; max-width:none !important; }
+  .nav-inner { flex-wrap:wrap !important; gap:10px !important; padding:8px 12px !important; }
+  .hero { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:18px !important; padding:28px 16px !important; }
+  .hero h1 { font-size:clamp(30px,7vw,44px) !important; line-height:1.08 !important; }
+  .hero p { font-size:17px !important; line-height:1.55 !important; }
+  .hero > *, .hero-content, .hero-visual { min-width:0 !important; max-width:100% !important; }
+  .container, .section, .products-section, .categories-section { width:100% !important; max-width:100% !important; padding-left:12px !important; padding-right:12px !important; }
+  .category-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:8px !important; }
+  #productGrid, .product-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; width:100% !important; }
+  #productGrid > *, .product-grid > * { min-width:0 !important; width:100% !important; }
+  .product-visual { height:120px !important; }
+  .product-info { padding:10px !important; }
+  .product h3 { font-size:15px !important; line-height:1.25 !important; overflow-wrap:anywhere !important; }
+  .product p { font-size:12px !important; line-height:1.45 !important; }
+  .product-bottom { flex-wrap:wrap !important; }
+  .promo, .how, .footer-inner { display:grid !important; grid-template-columns:1fr !important; }
+}
+@media screen and (max-width:380px) {
+  #productGrid, .product-grid { grid-template-columns:1fr !important; }
+  .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+
 </style>
 </head>
 <body>
