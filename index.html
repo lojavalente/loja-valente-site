@@ -34,15 +34,15 @@ button{cursor:pointer}
 .nav-inner{max-width:1240px;margin:auto;padding:11px 22px;display:flex;gap:25px;align-items:center;overflow:auto;white-space:nowrap}
 .nav a{font-size:13px;font-weight:700;color:#40516b}
 .nav a:hover{color:var(--blue)}
-.hero{background:linear-gradient(115deg,#103b73 0%,#1768c5 70%,#2585d8 100%);color:#fff;overflow:hidden}
+.hero{background:linear-gradient(90deg,rgba(7,35,75,.92),rgba(13,83,157,.72)),url('hero-fundo.svg') center/cover no-repeat;color:#fff;overflow:hidden}
 .hero-inner{max-width:1240px;margin:auto;padding:62px 24px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffd18d;font-size:13px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
 .hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-1.8px;margin:17px 0 18px;max-width:670px}
 .hero p{font-size:17px;line-height:1.7;color:#e2edff;max-width:610px;margin:0 0 25px}
 .primary-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#202b3b;padding:14px 22px;border-radius:10px;font-weight:800;box-shadow:0 5px 0 rgba(117,65,0,.15)}
 .primary-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.hero-art{min-height:270px;border:1px solid rgba(255,255,255,.2);border-radius:26px;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.22),transparent 35%),linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04));display:grid;place-items:center;text-align:center;position:relative}
-.hero-art .bag{font-size:100px;filter:drop-shadow(0 12px 15px rgba(0,0,0,.2))}
+.hero-art{min-height:300px;border:1px solid rgba(255,255,255,.2);border-radius:26px;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.22),transparent 35%),linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04));display:grid;place-items:center;text-align:center;position:relative}
+.hero-art .bag{font-size:100px;filter:drop-shadow(0 12px 15px rgba(0,0,0,.2))}.hero-main-logo{display:block;width:min(100%,390px);height:auto;margin:0 auto 12px;border-radius:18px;box-shadow:0 16px 38px rgba(0,0,0,.22)}
 .hero-art strong{display:block;font-size:25px;margin-top:5px}
 .hero-art small{display:block;color:#d9eaff;margin-top:8px}
 .hero-bubble{position:absolute;background:white;color:var(--navy);padding:10px 14px;border-radius:12px;font-weight:800;box-shadow:var(--shadow)}
@@ -99,7 +99,7 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
 @media(max-width:650px){
  .header-inner{padding:12px 15px;gap:10px}.brand{font-size:19px}.brand-mark{width:37px;height:37px}.header-actions{gap:6px}
  .search{display:none}.mobile-search{display:flex;padding:0 15px 12px}.mobile-search .search{display:flex;max-width:none;width:100%}
- .nav-inner{padding:10px 15px;gap:20px}.hero-inner{grid-template-columns:1fr;padding:43px 20px}.hero-art{min-height:190px}.hero-art .bag{font-size:75px}
+ .nav-inner{padding:10px 15px;gap:20px}.hero-inner{grid-template-columns:1fr;padding:43px 20px}.hero-art{min-height:190px}.hero-main-logo{width:min(100%,310px)}.hero-art .bag{font-size:75px}
  .benefits{grid-template-columns:1fr;padding:13px 15px}.benefit{padding:10px 13px}
  main{padding:34px 15px 43px}.category-grid{grid-template-columns:repeat(3,1fr);gap:9px}.category{padding:14px 7px}.category .emoji{font-size:29px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-visual{height:135px;font-size:53px}.product-info{padding:11px}.product h3{font-size:13px}.product p{font-size:11px;min-height:48px}
@@ -164,7 +164,7 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
     <p data-pt="Explore produtos, acessórios e oportunidades selecionadas. Encontre o que procura de forma simples e rápida." data-en="Explore selected products, accessories and opportunities. Find what you need simply and quickly.">Explore produtos, acessórios e oportunidades selecionadas. Encontre o que procura de forma simples e rápida.</p>
     <a class="primary-btn" href="#produtos" data-pt="Explorar produtos →" data-en="Explore products →">Explorar produtos →</a>
   </div>
-  <div class="hero-art"><div class="hero-bubble one" data-pt="Ofertas especiais" data-en="Special offers">Ofertas especiais</div><div><div class="bag">🛍️</div><strong>LOJA GRANDE VALENTE</strong><small data-pt="Descubra. Compare. Escolha." data-en="Discover. Compare. Choose.">Descubra. Compare. Escolha.</small></div><div class="hero-bubble two">✨ Shopping online</div></div>
+  <div class="hero-art"><div class="hero-bubble one" data-pt="Ofertas especiais" data-en="Special offers">Ofertas especiais</div><div><img class="hero-main-logo" src="logo.svg" alt="Logótipo principal Loja Grande Valente"><small data-pt="Descubra. Compare. Escolha." data-en="Discover. Compare. Choose.">Descubra. Compare. Escolha.</small></div><div class="hero-bubble two">✨ Shopping online</div></div>
 </div></section>
 
 <div class="benefits">
