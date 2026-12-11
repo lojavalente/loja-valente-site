@@ -390,30 +390,87 @@ function openOffer(button){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (async function(){
- const db=window.supabase.createClient("https://tiogxqxggjkzpyngngar.supabase.co","sb_publishable_QkAKpm8RyTqMh83sQtxo2Q_z2k1Jvfp");
  const grid=document.getElementById("productGrid");
- const {data:products,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
- if(error){console.error(error.message);return}
- if(products&&products.length){
-  grid.innerHTML="";
-  products.forEach(p=>{
-   const card=document.createElement("article");card.className="product";card.dataset.cat=p.category||"other";card.dataset.name=(p.name||"").toLowerCase();
-   const visual=document.createElement("div");visual.className="product-visual";
-   if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.name||"Produto";img.loading="lazy";img.style.cssText="width:100%;height:100%;object-fit:contain;padding:10px";visual.appendChild(img)}else visual.textContent="🛍️";
-   const info=document.createElement("div");info.className="product-info";
-   const cat=document.createElement("span");cat.className="product-category";cat.textContent=p.category||"Produto";
-   const title=document.createElement("h3");title.textContent=p.name||"Produto";
-   const desc=document.createElement("p");desc.textContent=p.description||"";
-   const bottom=document.createElement("div");bottom.className="product-bottom";
-   const price=document.createElement("span");price.className="price-note";price.textContent=p.price!=null?"$"+p.price:"Ver preço na loja";
-   const btn=document.createElement("a");btn.className="offer-btn";btn.textContent="Ver oferta ↗";btn.href=p.affiliate_url||"#";btn.target="_blank";btn.rel="noopener noreferrer";
-   bottom.append(price,btn);info.append(cat,title,desc,bottom);card.append(visual,info);grid.appendChild(card);
-  });
+ const empty=document.getElementById("empty");
+ const categoryMap={
+  "eletrónicos":"tech","eletronicos":"tech","electronics":"tech","tech":"tech",
+  "moda":"fashion","fashion":"fashion",
+  "casa":"home","home":"home",
+  "beleza":"beauty","beauty":"beauty",
+  "desporto":"sport","esportes":"sport","sports":"sport","sport":"sport",
+  "automóveis":"auto","automoveis":"auto","automóveis e acessórios":"auto","automotive":"auto","auto":"auto",
+  "bebés e crianças":"baby","bebes e criancas":"baby","baby & kids":"baby","baby":"baby",
+  "ferramentas e construção":"tools","ferramentas":"tools","tools & diy":"tools","tools":"tools",
+  "viagem e acessórios":"travel","viagem":"travel","travel":"travel",
+  "animais de estimação":"pets","animais":"pets","pet supplies":"pets","pets":"pets",
+  "outros produtos":"other","outros":"other","other products":"other","other":"other"
+ };
+ function normalizeCategory(value){
+  const key=String(value||"").trim().toLocaleLowerCase("pt");
+  return categoryMap[key]||"other";
  }
- const {data:s}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
- if(s){const p=document.querySelector(".footer-inner>div:last-child p");if(p){p.textContent="";if(s.contact_email){const a=document.createElement("a");a.href="mailto:"+s.contact_email;a.textContent=s.contact_email;p.append("Email: ",a)}[["Instagram",s.instagram],["Facebook",s.facebook],["TikTok",s.tiktok]].forEach(([n,u])=>{if(u){p.append(document.createElement("br"));const a=document.createElement("a");a.href=u;a.textContent=n;a.target="_blank";a.rel="noopener";p.append(a)}})}}
+ function showEmpty(message){
+  grid.innerHTML="";
+  empty.textContent=message;
+  empty.style.display="block";
+ }
+ // Remover sempre os cartões demonstrativos. Só mostrar produtos reais guardados no painel.
+ grid.innerHTML="";
+ empty.style.display="none";
+ try{
+  const db=window.supabase.createClient("https://tiogxqxggjkzpyngngar.supabase.co","sb_publishable_QkAKpm8RyTqMh83sQtxo2Q_z2k1Jvfp");
+  const {data:products,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
+  if(error){
+   console.error("Erro Supabase:",error);
+   showEmpty("Não foi possível carregar os produtos neste momento. Tente atualizar a página.");
+   return;
+  }
+  const valid=(products||[]).filter(p=>p.name&&p.affiliate_url&&/^https?:\/\//i.test(p.affiliate_url));
+  if(!valid.length){
+   showEmpty("Ainda não há ofertas publicadas. Volte em breve para descobrir novos produtos.");
+  }else{
+   valid.forEach(p=>{
+    const card=document.createElement("article");
+    card.className="product";
+    card.dataset.cat=normalizeCategory(p.category);
+    card.dataset.name=(p.name||"").toLocaleLowerCase();
+    const visual=document.createElement("div");
+    visual.className="product-visual";
+    if(p.image_url){
+     const img=document.createElement("img");
+     img.src=p.image_url;img.alt=p.name||"Produto";img.loading="lazy";
+     img.style.cssText="width:100%;height:100%;object-fit:contain;padding:10px";
+     visual.appendChild(img);
+    }else visual.textContent="🛍️";
+    const info=document.createElement("div");info.className="product-info";
+    const cat=document.createElement("span");cat.className="product-category";cat.textContent=p.category||"Produto";
+    const title=document.createElement("h3");title.textContent=p.name;
+    const desc=document.createElement("p");desc.textContent=p.description||"";
+    const bottom=document.createElement("div");bottom.className="product-bottom";
+    const price=document.createElement("span");price.className="price-note";price.textContent=p.price!=null?"$"+p.price:"Ver preço na loja";
+    const btn=document.createElement("a");btn.className="offer-btn";btn.textContent=currentLanguage==="pt"?"Ver oferta ↗":"View offer ↗";
+    btn.href=p.affiliate_url;btn.target="_blank";btn.rel="noopener noreferrer";
+    bottom.append(price,btn);info.append(cat,title,desc,bottom);card.append(visual,info);grid.appendChild(card);
+   });
+   filterProducts();
+  }
+  const {data:s,error:settingsError}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
+  if(settingsError) console.warn("Contactos não carregados:",settingsError.message);
+  if(s){
+   const footer=document.querySelector(".footer-inner>div:last-child p");
+   if(footer){
+    footer.textContent="";
+    if(s.contact_email){const a=document.createElement("a");a.href="mailto:"+s.contact_email;a.textContent=s.contact_email;footer.append("Email: ",a)}
+    [["Instagram",s.instagram],["Facebook",s.facebook],["TikTok",s.tiktok]].forEach(([name,url])=>{
+     if(url){footer.append(document.createElement("br"));const a=document.createElement("a");a.href=url;a.textContent=name;a.target="_blank";a.rel="noopener noreferrer";footer.append(a)}
+    });
+   }
+  }
+ }catch(err){
+  console.error(err);
+  showEmpty("Ocorreu um problema ao carregar a loja. Atualize a página dentro de instantes.");
+ }
 })();
 </script>
-
 </body>
 </html>
