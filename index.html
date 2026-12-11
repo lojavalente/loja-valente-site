@@ -138,13 +138,14 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
 }
 
+.brand-logo{display:block;width:205px;height:auto;max-height:58px;object-fit:contain}.brand{min-width:205px}@media(max-width:650px){.brand-logo{width:165px;max-height:48px}.brand{min-width:165px}}
 </style>
 </head>
 <body>
 <div class="announcement" data-pt="Descubra produtos e ofertas de lojas parceiras em qualquer lugar do mundo." data-en="Discover products and offers from partner stores around the world.">Descubra produtos e ofertas de lojas parceiras em qualquer lugar do mundo.</div>
 <header class="header">
   <div class="header-inner">
-    <a class="brand" href="#" aria-label="Loja Grande Valente início"><span class="brand-mark">🛍</span><span>LOJA <span>GRANDE</span> VALENTE</span></a>
+    <a class="brand" href="#" aria-label="Loja Grande Valente início"><img class="brand-logo" src="logo.svg" alt="Loja Grande Valente"></a>
     <div class="search"><input id="searchDesktop" type="search" placeholder="Pesquisar produtos, marcas e categorias..." aria-label="Pesquisar"><button type="button" onclick="syncSearch('searchDesktop')">⌕</button></div>
     <div class="header-actions">
       <select class="lang" id="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option></select>
