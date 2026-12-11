@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1456c0">
+<link rel="manifest" href="./admin-manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Valente Admin">
 <title>Painel de Administração | Loja Grande Valente</title>
 <style>
 :root{--blue:#1768c5;--navy:#10284d;--orange:#ff9d22;--ink:#18243a;--muted:#68758a;--line:#e5ebf3;--soft:#f4f8fe;--danger:#b42318}
@@ -87,5 +91,6 @@ button.secondary,.btn.secondary{background:#eaf2fc;color:var(--navy)}button.dang
  checkSession();
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("SW:",err)));}</script>
 </body>
 </html>
