@@ -445,7 +445,7 @@ function openOffer(button){
     card.dataset.name=(p.name||"").toLocaleLowerCase();
     const visual=document.createElement("div");
     visual.className="product-visual";
-    const fallbackCableImage="data:image/jpeg;base64,__IMAGE_DATA__";
+    const fallbackCableImage="data:image/jpeg;base64,REPLACE_BASE64_IMAGE";
     const productImage=p.image_url||( /usb|cabo\s*tipo/i.test(p.name||"") ? fallbackCableImage : "");
     if(productImage){
      const img=document.createElement("img");
