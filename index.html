@@ -167,6 +167,23 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   .promo p, .step p, .footer p, .footer a { font-size:14px !important; }
 }
 
+
+/* Ajuste para ecrãs Android em modo de visualização largo */
+@media screen and (max-width: 1000px) {
+  #productGrid, .product-grid { grid-template-columns:minmax(0,1fr) !important; gap:18px !important; }
+  #productGrid > .product, .product-grid > .product { width:100% !important; min-width:0 !important; }
+  .product-visual { height:clamp(280px,48vw,380px) !important; }
+  .product-info { padding:16px !important; }
+  .product-category { font-size:12px !important; }
+  .product h3 { font-size:20px !important; line-height:1.35 !important; }
+  .product p { font-size:16px !important; line-height:1.6 !important; min-height:0 !important; }
+  .product-bottom { gap:12px !important; }
+  .price-note { font-size:13px !important; }
+  .offer-btn { font-size:14px !important; padding:12px 16px !important; }
+  .disclaimer { font-size:15px !important; line-height:1.7 !important; }
+  .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
