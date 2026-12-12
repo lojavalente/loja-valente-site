@@ -23,6 +23,8 @@ button.secondary,.btn.secondary{background:#eaf2fc;color:var(--navy)}button.dang
 .product{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.product img{width:58px;height:58px;object-fit:contain;border:1px solid var(--line);border-radius:8px}.product .info{flex:1;min-width:0}.product strong{display:block;overflow-wrap:anywhere}.product small{color:var(--muted)}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:620px){main{width:100%;max-width:100%;margin:14px auto;padding:0 10px}header{padding:14px 12px}header .inner{width:100%;align-items:flex-start;flex-wrap:wrap}header .inner>div{min-width:0;max-width:100%}header h1{font-size:20px!important;line-height:1.25;overflow-wrap:anywhere}header a{font-size:14px}.grid{grid-template-columns:minmax(0,1fr);gap:0}.grid>div,.full{grid-column:1/-1;min-width:0;width:100%}.card{width:100%;max-width:100%;padding:14px;border-radius:12px}h1{font-size:21px}h2{font-size:18px;line-height:1.3;overflow-wrap:anywhere}p{font-size:14px}label{font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;min-height:44px;padding:10px;font-size:16px}input[type=file]{display:block;width:100%;max-width:100%;padding:8px;font-size:14px;overflow:hidden}button,.btn{font-size:14px;max-width:100%;white-space:normal}.actions{gap:8px}.actions button{flex:0 1 auto}.product{align-items:flex-start;flex-wrap:wrap}.product .info{min-width:0;overflow-wrap:anywhere}.status{overflow-wrap:anywhere}#logoPreview,#backgroundPreview,#imagePreview{display:block;max-width:100%;height:auto}}
+.back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy)}.back:hover{background:#eef5ff}
+@media(max-width:620px){#settingsCard .topline{align-items:flex-start}#settingsCard .back{font-size:13px;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -32,8 +34,8 @@ button.secondary,.btn.secondary{background:#eaf2fc;color:var(--navy)}button.dang
 <h2>Entrar no painel</h2><p>Inicia sessão com a tua conta de administrador. A palavra-passe não fica guardada nesta página.</p>
 <form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required value="valenteaugusto2425@gmail.com"><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button type="submit" id="loginBtn">Entrar</button></div></form><div id="loginStatus" class="status hidden"></div>
 </section>
-<section id="app" class="hidden">
-<div class="card topline"><div><h2 style="margin:0">Gestão da loja</h2><p style="margin:5px 0 0">Adiciona, altera ou remove produtos e atualiza os contactos.</p></div><button id="logoutBtn" class="secondary">Terminar sessão</button></div>
+<section id="app" class="hidden" id="appTop">
+<div class="card topline" id="adminTop"><div><h2 style="margin:0">Gestão da loja</h2><p style="margin:5px 0 0">Adiciona, altera ou remove produtos e atualiza os contactos.</p></div><button id="logoutBtn" class="secondary">Terminar sessão</button></div>
 <section class="card">
 <div class="topline"><h2 id="formTitle">Adicionar produto</h2><button id="newBtn" class="secondary">Novo produto</button></div>
 <form id="productForm">
@@ -52,8 +54,8 @@ button.secondary,.btn.secondary{background:#eaf2fc;color:var(--navy)}button.dang
 </form>
 </section>
 <section class="card"><div class="topline"><h2>Produtos cadastrados</h2><button id="refreshBtn" class="secondary">Atualizar lista</button></div><div id="productsList" class="muted">A carregar...</div></section>
-<section class="card">
-<h2>Contactos e redes sociais</h2>
+<section class="card" id="settingsCard">
+<div class="topline"><h2>⚙️ Configurações da loja</h2><a class="back" href="#adminTop" style="color:var(--navy);border-color:var(--line)">← Voltar à administração</a></div>
 <form id="settingsForm"><div class="grid">
 <div><label for="contact_email">Email de contacto</label><input id="contact_email" type="email"></div>
 <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" placeholder="Número com indicativo, se aplicável"></div>
