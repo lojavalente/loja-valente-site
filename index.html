@@ -284,6 +284,41 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   border-radius:10px !important;
 }
 
+
+/* Botão de compra e informação com tamanho confortável no telemóvel */
+#productGrid .product .product-info .product-bottom {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+}
+#productGrid .product .product-info .price-note {
+  display:inline-block !important;
+  font-size:16px !important;
+  line-height:1.5 !important;
+  font-weight:700 !important;
+}
+#productGrid .product .product-info .offer-btn {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:56px !important;
+  min-width:150px !important;
+  padding:14px 22px !important;
+  font-size:18px !important;
+  line-height:1.25 !important;
+  border-radius:12px !important;
+}
+@media screen and (max-width:700px) {
+  #productGrid .product .product-info .price-note { font-size:16px !important; }
+  #productGrid .product .product-info .offer-btn {
+    min-height:58px !important;
+    min-width:155px !important;
+    font-size:18px !important;
+  }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
