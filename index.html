@@ -27,7 +27,7 @@ button{cursor:pointer}
 .search{display:flex;flex:1;max-width:590px;border:2px solid var(--blue);border-radius:12px;overflow:hidden;background:white}
 .search input{border:0;outline:0;min-width:0;flex:1;padding:12px 15px;font-size:14px}
 .search button{border:0;background:var(--blue);color:white;padding:0 20px;font-weight:700}
-.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}.admin-gear{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);font-size:25px;line-height:1}.admin-gear:hover{background:#eef5ff;border-color:#b9d3f4}
 .lang{border:1px solid var(--line);background:white;border-radius:9px;padding:10px;color:var(--navy);font-weight:700}
 .mobile-search{display:none}
 .nav{border-top:1px solid #f1f3f7}
@@ -362,7 +362,7 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
     <a class="brand" href="#" aria-label="Loja Grande Valente início"><img class="brand-logo" src="logo.svg" alt="Loja Grande Valente"></a>
     <div class="search"><input id="searchDesktop" type="search" placeholder="Pesquisar produtos, marcas e categorias..." aria-label="Pesquisar"><button type="button" onclick="syncSearch('searchDesktop')">⌕</button></div>
     <div class="header-actions">
-      <select class="lang" id="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option></select>
+      <a class="admin-gear" href="./admin.html" aria-label="Abrir painel de administração" title="Configurações da loja">⚙</a><select class="lang" id="language" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option></select>
     </div>
   </div>
   <div class="mobile-search"><div class="search"><input id="searchMobile" type="search" placeholder="Pesquisar produtos..." aria-label="Pesquisar"><button type="button" onclick="syncSearch('searchMobile')">⌕</button></div></div>
