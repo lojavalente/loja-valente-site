@@ -209,6 +209,32 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   #productGrid .product .product-visual img { object-fit:contain !important; object-position:center center !important; padding:8px !important; }
 }
 
+
+/* Fotografia inteira, sem cortes: mantém a proporção original */
+#productGrid .product .product-visual {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  height:420px !important;
+  padding:10px !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+#productGrid .product .product-visual img {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:0 !important;
+  margin:0 auto !important;
+}
+@media screen and (max-width:1000px) {
+  #productGrid .product .product-visual { height:420px !important; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
