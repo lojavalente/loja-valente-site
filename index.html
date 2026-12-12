@@ -347,6 +347,18 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   .category b { font-size:15px !important; }
 }
 
+
+/* Fotografias reais nas categorias */
+.category { padding:10px !important; overflow:hidden !important; }
+.category .category-photo {
+  display:block !important; width:100% !important; height:118px !important;
+  object-fit:cover !important; object-position:center !important;
+  border-radius:10px !important; margin:0 auto 11px !important;
+}
+@media(max-width:700px) {
+  .category .category-photo { height:105px !important; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
@@ -391,17 +403,17 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   <section id="categorias">
     <div class="section-head"><div><h2 data-pt="Comprar por categoria" data-en="Shop by category">Comprar por categoria</h2><p data-pt="Explore as áreas mais populares da nossa loja." data-en="Explore the most popular areas of our store.">Explore as áreas mais populares da nossa loja.</p></div></div>
     <div class="category-grid">
-      <a class="category" href="#produtos" data-category-link="tech"><span class="emoji">📱</span><b data-pt="Eletrónicos" data-en="Electronics">Eletrónicos</b></a>
-      <a class="category" href="#produtos" data-category-link="fashion"><span class="emoji">👟</span><b data-pt="Moda" data-en="Fashion">Moda</b></a>
-      <a class="category" href="#produtos" data-category-link="home"><span class="emoji">🏠</span><b data-pt="Casa" data-en="Home">Casa</b></a>
-      <a class="category" href="#produtos" data-category-link="beauty"><span class="emoji">✨</span><b data-pt="Beleza" data-en="Beauty">Beleza</b></a>
-      <a class="category" href="#produtos" data-category-link="sport"><span class="emoji">⚽</span><b data-pt="Desporto" data-en="Sports">Desporto</b></a>
-      <a class="category" href="#produtos" data-category-link="auto"><span class="emoji">🚗</span><b data-pt="Automóveis e acessórios" data-en="Automotive">Automóveis e acessórios</b></a>
-      <a class="category" href="#produtos" data-category-link="baby"><span class="emoji">🧸</span><b data-pt="Bebés e crianças" data-en="Baby & Kids">Bebés e crianças</b></a>
-      <a class="category" href="#produtos" data-category-link="tools"><span class="emoji">🛠️</span><b data-pt="Ferramentas e construção" data-en="Tools & DIY">Ferramentas e construção</b></a>
-      <a class="category" href="#produtos" data-category-link="travel"><span class="emoji">🧳</span><b data-pt="Viagem e acessórios" data-en="Travel">Viagem e acessórios</b></a>
-      <a class="category" href="#produtos" data-category-link="pets"><span class="emoji">🐾</span><b data-pt="Animais de estimação" data-en="Pet supplies">Animais de estimação</b></a>
-      <a class="category" href="#produtos" data-category-link="other"><span class="emoji">🎁</span><b data-pt="Outros produtos" data-en="Other products">Outros produtos</b></a>
+      <a class="category" href="#produtos" data-category-link="tech"><img class="category-photo" src="https://images.unsplash.com/photo-1511709268805-4e2c7c3e4e4b?auto=format&fit=crop&w=700&q=85" alt="Telemóvel e tecnologia" loading="lazy"><b data-pt="Eletrónicos" data-en="Electronics">Eletrónicos</b></a>
+      <a class="category" href="#produtos" data-category-link="fashion"><img class="category-photo" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Ténis e moda" loading="lazy"><b data-pt="Moda" data-en="Fashion">Moda</b></a>
+      <a class="category" href="#produtos" data-category-link="home"><img class="category-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" alt="Casa e decoração" loading="lazy"><b data-pt="Casa" data-en="Home">Casa</b></a>
+      <a class="category" href="#produtos" data-category-link="beauty"><img class="category-photo" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85" alt="Produtos de beleza" loading="lazy"><b data-pt="Beleza" data-en="Beauty">Beleza</b></a>
+      <a class="category" href="#produtos" data-category-link="sport"><img class="category-photo" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=85" alt="Desporto" loading="lazy"><b data-pt="Desporto" data-en="Sports">Desporto</b></a>
+      <a class="category" href="#produtos" data-category-link="auto"><img class="category-photo" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=85" alt="Automóveis" loading="lazy"><b data-pt="Automóveis e acessórios" data-en="Automotive">Automóveis e acessórios</b></a>
+      <a class="category" href="#produtos" data-category-link="baby"><img class="category-photo" src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=85" alt="Bebés e crianças" loading="lazy"><b data-pt="Bebés e crianças" data-en="Baby & Kids">Bebés e crianças</b></a>
+      <a class="category" href="#produtos" data-category-link="tools"><img class="category-photo" src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=85" alt="Ferramentas" loading="lazy"><b data-pt="Ferramentas e construção" data-en="Tools & DIY">Ferramentas e construção</b></a>
+      <a class="category" href="#produtos" data-category-link="travel"><img class="category-photo" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" alt="Viagem e malas" loading="lazy"><b data-pt="Viagem e acessórios" data-en="Travel">Viagem e acessórios</b></a>
+      <a class="category" href="#produtos" data-category-link="pets"><img class="category-photo" src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=700&q=85" alt="Animais de estimação" loading="lazy"><b data-pt="Animais de estimação" data-en="Pet supplies">Animais de estimação</b></a>
+      <a class="category" href="#produtos" data-category-link="other"><img class="category-photo" src="https://images.unsplash.com/photo-151 gift?auto=format&fit=crop&w=700&q=85" alt="Outros produtos" loading="lazy"><b data-pt="Outros produtos" data-en="Other products">Outros produtos</b></a>
     </div>
   </section>
 
