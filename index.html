@@ -319,6 +319,34 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   }
 }
 
+
+/* Letras maiores na etiqueta PRODUTO e emojis das categorias */
+#productGrid .product .product-category {
+  display:inline-block !important;
+  font-size:16px !important;
+  line-height:1.4 !important;
+  letter-spacing:1px !important;
+  font-weight:900 !important;
+}
+#productGrid .product .product-label {
+  font-size:14px !important;
+  padding:8px 12px !important;
+}
+.category .emoji {
+  font-size:48px !important;
+  line-height:1.25 !important;
+  margin-bottom:12px !important;
+}
+.category b {
+  font-size:15px !important;
+  line-height:1.4 !important;
+}
+@media screen and (max-width:700px) {
+  #productGrid .product .product-category { font-size:17px !important; }
+  .category .emoji { font-size:52px !important; }
+  .category b { font-size:15px !important; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
