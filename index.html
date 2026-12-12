@@ -235,6 +235,31 @@ main{max-width:1240px;margin:auto;padding:43px 24px 55px}
   #productGrid .product .product-visual { height:420px !important; }
 }
 
+
+/* Fotografia ocupa toda a largura do cartão, sem margens laterais */
+#productGrid .product .product-visual {
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  line-height:0 !important;
+  box-sizing:border-box !important;
+}
+#productGrid .product .product-visual img {
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#123b70">
