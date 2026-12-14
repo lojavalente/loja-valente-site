@@ -568,6 +568,18 @@ function illustrationFor(title, alt){
   for(const [re,emoji,c1,c2] of rows) if(re.test(s)) return makeIllustration(emoji,(title||"Produto").slice(0,28),c1,c2);
   return makeIllustration("🛍️",(title||"Produto").slice(0,28),"#dbeafe","#bfdbfe");
 }
+function categoryLabelForProduct(name,category){
+  const cat=String(category||"").toLowerCase();
+  if(!/auto|automóvel|automovel|carro/.test(cat)) return category||"Produto";
+  const n=String(name||"").toLowerCase();
+  if(/led|farol|lâmpada|lampada/.test(n)) return "Iluminação auto";
+  if(/rádio|radio|multimédia|multimedia|stereo/.test(n)) return "Multimédia auto";
+  if(/câmara|camera|estacionamento/.test(n)) return "Segurança auto";
+  if(/tapete|floor mat/.test(n)) return "Conforto auto";
+  if(/capa|banco|seat cover/.test(n)) return "Interior auto";
+  if(/motor|ferramenta|manutenção|manutencao/.test(n)) return "Manutenção auto";
+  return "Acessórios auto";
+}
 function applyIllustrations(){
   document.querySelectorAll("#productGrid .product").forEach(card=>{
     const title=card.querySelector("h3")?.textContent||"Produto";
@@ -729,7 +741,7 @@ function openOffer(button){
     img.onerror=()=>{img.onerror=null;img.src=fallbackImage};
     visual.appendChild(img);
     const info=document.createElement("div");info.className="product-info";
-    const cat=document.createElement("span");cat.className="product-category";cat.textContent=p.category||"Produto";
+    const cat=document.createElement("span");cat.className="product-category";cat.textContent=categoryLabelForProduct(p.name,p.category);
     const title=document.createElement("h3");title.textContent=p.name;
     const desc=document.createElement("p");desc.textContent=p.description||"";
     const bottom=document.createElement("div");bottom.className="product-bottom";
